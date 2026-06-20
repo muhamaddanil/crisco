@@ -6,14 +6,32 @@ import { featureCards } from "@/data";
 import AnimatedSection from "@/components/common/AnimatedSection";
 import { staggerChildren, staggerItemScale } from "@/animations";
 
-const featureIcons: Record<string, string> = {
-  cloud: "\uF0C2",
-  cart: "\uF07A",
-  globe: "\uF0AC",
-  shield: "\uF09D",
+const featureIcons: Record<string, React.ReactNode> = {
+  cloud: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6.5 19C4.015 19 2 16.985 2 14.5S4.015 10 6.5 10c.115 0 .23.008.342.024A5.5 5.5 0 0 1 17 8.5a5.5 5.5 0 0 1 .613 10.958" />
+    </svg>
+  ),
+  cart: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+    </svg>
+  ),
+  globe: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  ),
+  shield: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </svg>
+  ),
 };
 
-function FeatureCard({ title, description, icon }: { title: string; description: string; icon: string }) {
+function FeatureCard({ title, description, icon }: { title: string; description: string; icon: React.ReactNode }) {
   return (
     <motion.div
       variants={staggerItemScale}
@@ -26,9 +44,7 @@ function FeatureCard({ title, description, icon }: { title: string; description:
       className="border border-[#DADAD2] rounded-[24px] p-6 flex flex-col gap-16 bg-white w-full transition-shadow cursor-default"
     >
       <div className="bg-[#F4F4F4] rounded-xl p-4 size-14 flex items-center justify-center shrink-0">
-        <span className="text-[#131313] text-[24px] leading-none" role="img" aria-hidden="true">
-          {icon}
-        </span>
+        {icon}
       </div>
       <div className="flex flex-col gap-3">
         <h3 className="text-[24px] leading-[1.2] tracking-[-1.2px] text-[#131313]">
@@ -93,9 +109,10 @@ export default function Features() {
                   whileHover={{ scale: 1.08, rotate: -5 }}
                   className="bg-white/10 rounded-xl p-4 w-fit"
                 >
-                  <span className="text-[32px] leading-none" role="img" aria-hidden="true">
-                    {"\uF54F"}
-                  </span>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                    <path d="M1 10h22" />
+                  </svg>
                 </motion.div>
 
                 <div className="flex flex-col gap-[14px]">
@@ -134,7 +151,7 @@ export default function Features() {
                   key={i}
                   title={card.title}
                   description={card.description}
-                  icon={featureIcons[card.icon] || "\uF0C2"}
+                  icon={featureIcons[card.icon] || featureIcons.cloud}
                 />
               ))}
             </div>
@@ -146,7 +163,7 @@ export default function Features() {
                   key={i}
                   title={card.title}
                   description={card.description}
-                  icon={featureIcons[card.icon] || "\uF0AC"}
+                  icon={featureIcons[card.icon] || featureIcons.cloud}
                 />
               ))}
             </div>
@@ -159,7 +176,7 @@ export default function Features() {
                 key={i}
                 title={card.title}
                 description={card.description}
-                icon={featureIcons[card.icon] || "\uF0AC"}
+                icon={featureIcons[card.icon] || featureIcons.cloud}
               />
             ))}
           </div>
