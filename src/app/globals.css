@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-primary: #A6D616;
+  --color-dark: #131313;
+  --color-text: #272727;
+  --color-border: #DADAD2;
+  --color-light: #FAFAFA;
+  --color-background-soft: #FBFFF7;
+  --color-background-light: #F4F4F4;
+  --font-sans: "DM Sans", sans-serif;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #131313;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #A6D616;
+  color: #131313;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fafafa;
+}
+::-webkit-scrollbar-thumb {
+  background: #DADAD2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A6D616;
+}
+
+*:focus-visible {
+  outline: 2px solid #A6D616;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
